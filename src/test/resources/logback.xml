@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <!-- Console Logger -->
+    <appender name="STDOUT"
+              class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder>
+
+            <pattern>
+                %d{HH:mm:ss} %-5level %logger - %msg%n
+            </pattern>
+
+        </encoder>
+
+    </appender>
+
+    <!-- Reduce unwanted Selenium logs -->
+    <logger name="org.apache" level="WARN"/>
+
+    <logger name="org.openqa.selenium" level="WARN"/>
+
+    <logger name="io.github.bonigarcia" level="WARN"/>
+
+    <!-- Root Logger -->
+    <root level="INFO">
+
+        <appender-ref ref="STDOUT"/>
+
+    </root>
+
+</configuration>
